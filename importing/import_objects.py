@@ -610,9 +610,9 @@ def add_object(line, counter, position_decrement_due_to_rule, position_decrement
                                           layers_to_attach,
                                           changed_layer_names, api_call, num_objects, client, args, package)
         if "Invalid parameter for [position]" in reply_err_msg and "exception-group" not in api_type:
-            if "access-rule" in api_type or "https-rule" or "threat-exception" in api_type:
+            if any(x in api_type for x in ("access-rule", "https-rule", "threat-exception")):
                 position_decrement_due_to_rule += adjust_position_decrement(int(payload["position"]), reply_err_msg)
-            elif "access-section" in api_type or "https-section" in api_type:
+            elif any(x in api_type for x in ("access-section", "https-section")):
                 position_decrement_due_to_section += adjust_position_decrement(int(payload["position"]), reply_err_msg)
             return add_object(line, counter, position_decrement_due_to_rule, position_decrement_due_to_section, fields,
                               api_type, generic_type, layer,
